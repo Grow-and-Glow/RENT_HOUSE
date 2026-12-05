@@ -12,8 +12,6 @@ urlpatterns = [
     path(route='maison/supprimer_maison', view=views.supprimer_maison, name='supprimer-maison'),
     path(route='maison/annonce_maison', view=views.annonce_maison, name='annonce-maison'),
 
-    # ========================urls pour authentification ==================
-    path(route='authentification/inscription', view=views.inscription, name='inscription'),
 
     # Base App
     path(route="app/",view=views.app, name="baseApp")

@@ -1,45 +1,95 @@
-{% load static  %}
+{% load static %}
 <!DOCTYPE html>
 <html lang="fr">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Créer un compte</title>
 <link rel="stylesheet" href="{% static 'src/output.css' %}">
+<!-- <style>
+  :root { box-sizing: border-box; padding-top: env(safe-area-inset-top, 0px); padding-bottom: env(safe-area-inset-bottom, 0px); }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); }
+  body { font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+</style> -->
 </head>
-<body class="bg-white m-0 p-0">
+<body class="min-h-screen bg-slate-100 text-slate-900 dark:bg-slate-950 dark:text-slate-100">
+<main class="mx-auto max-w-xl px-4 py-10">
+  <div class="rounded-2xl bg-white p-6 shadow-lg ring-1 ring-slate-200 dark:bg-slate-900 dark:ring-slate-800 sm:p-8">
+    <h1 class="text-2xl font-bold">Créer un compte</h1>
+    <p class="mt-1 text-sm text-slate-600 dark:text-slate-400">Remplissez les champs ci-dessous pour vous inscrire.</p>
 
-<div class="min-h-screen flex items-center justify-center p-4">
+    <div id="success" class="mt-6 hidden rounded-lg bg-emerald-50 p-4 text-sm text-emerald-800 ring-1 ring-emerald-200 dark:bg-emerald-950 dark:text-emerald-200 dark:ring-emerald-800" role="status"></div>
 
-<div class="bg-white w-full max-w-md rounded-2xl shadow-xl p-6 ">
-  <div class="flex items-center gap-3 mb-2">
-    <div class="bg-blue-600 text-white p-2 rounded-full"><i class="text-xl"> 👤 +</i></div>
-    <div><h2 class="text-xl font-bold text-[#0f2040]">Inscription Commissionnaire</h2><p class="text-xs text-gray-500">Remplissez le formulaire pour devenir commissionnaire.</p></div>
+    <form id="form" method="post" class="mt-6 space-y-5">
+
+        {% csrf_token %}
+
+      <div class="flex items-center gap-4">
+        <div id="preview" class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-full bg-slate-200 text-slate-500 dark:bg-slate-800">
+          <svg class="h-10 w-10" fill="currentColor" viewBox="0 0 24 24"><path d="M12 12a5 5 0 1 0 0-10 5 5 0 0 0 0 10Zm0 2c-4.4 0-8 2.2-8 5v1h16v-1c0-2.8-3.6-5-8-5Z"/></svg>
+        </div>
+        <div class="min-w-0 flex-1">
+          <label for="photo" class="block text-sm font-medium">Photo de profil <span class="font-normal text-slate-500">(facultatif)</span></label>
+          <input id="photo" name="photo" type="file" accept="image/png,image/jpeg,image/webp"
+            class="mt-1 block w-full text-sm file:mr-3 file:rounded-lg file:border-0 file:bg-indigo-600 file:px-3 file:py-2 file:text-sm file:font-medium file:text-white hover:file:bg-indigo-500">
+          <p class="mt-1 hidden text-sm text-red-600 dark:text-red-400" data-error="photo"></p>
+          <p class="mt-1 text-xs text-slate-500">JPG, PNG ou WebP, 2 Mo maximum.</p>
+        </div>
+      </div>
+
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div>
+          <label for="prenom" class="block text-sm font-medium">Prénom</label>
+          <input id="prenom" name="prenom" type="text" autocomplete="given-name" class="field">
+          <p class="err" data-error="prenom"></p>
+        </div>
+        <div>
+          <label for="nom" class="block text-sm font-medium">Nom</label>
+          <input id="nom" name="nom" type="text" autocomplete="family-name" class="field">
+          <p class="err" data-error="nom"></p>
+        </div>
+      </div>
+
+      <div>
+        <label for="username" class="block text-sm font-medium">Nom d’utilisateur</label>
+        <input id="username" name="username" type="text" autocomplete="username" class="field">
+        <p class="err" data-error="username"></p>
+      </div>
+
+      <div>
+        <label for="email" class="block text-sm font-medium">Adresse e-mail</label>
+        <input id="email" name="email" type="email" autocomplete="email" class="field">
+        <p class="err" data-error="email"></p>
+      </div>
+      <div>
+          <label for="telephone" class="block text-sm font-medium">Telephone</label>
+          <input id="telephone" name="telephone" type="text" autocomplete="given-name" class="field">
+          <p class="err" data-error="prenom"></p>
+        </div>
+
+      <div>
+        <label for="password" class="block text-sm font-medium">Mot de passe</label>
+        <div class="relative">
+          <input id="password" name="password" type="password" autocomplete="new-password" class="field pr-20">
+          <button type="button" data-toggle="password" class="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-slate-800">Afficher</button>
+        </div>
+        <div class="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-200 dark:bg-slate-800"><div id="strength" class="h-full w-0 rounded-full transition-all"></div></div>
+        <p class="err" data-error="password"></p>
+      </div>
+
+      <div>
+        <label for="confirm" class="block text-sm font-medium">Confirmer le mot de passe</label>
+        <div class="relative">
+          <input id="confirm" name="confirm" type="password" autocomplete="new-password" class="field pr-20">
+          <button type="button" data-toggle="confirm" class="absolute right-2 top-1/2 -translate-y-1/2 rounded px-2 py-1 text-xs font-medium text-indigo-600 hover:bg-indigo-50 dark:text-indigo-400 dark:hover:bg-slate-800">Afficher</button>
+        </div>
+        <p class="err" data-error="confirm"></p>
+      </div>
+
+      <button type="submit" class="w-full rounded-lg bg-indigo-600 px-4 py-2.5 font-semibold text-white shadow hover:bg-indigo-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-400 focus-visible:ring-offset-2 dark:focus-visible:ring-offset-slate-900">Créer mon compte</button>
+    </form>
   </div>
-
-  <div class="flex items-center gap-4 my-6">
-    <div class="w-20 h-20 bg-gray-200 rounded-full flex items-center justify-center text-3xl">👤</div>
-    <div><label class="text-sm font-semibold">Photo de profil</label><input type="file" class="block mt-1 text-sm bg-blue-50 text-blue-600 px-4 py-2 rounded-lg file:border-0"><p class="text-[11px] text-gray-400 mt-1">JPG, PNG (Max 2 Mo)</p></div>
-  </div>
-
-  <div class="grid grid-cols-1 gap-4">
-    <div><label class="text-sm font-semibold">Nom complet </label><input class="w-full mt-1 border border-gray-300 rounded-lg px-4 py-3 text-sm focus:ring-2 focus:ring-blue-500 outline-none" placeholder="Votre nom et prénom"></div>
-    <div><label class="text-sm font-semibold">Adresse e-mail </label><input class="w-full mt-1 border border-gray-300 rounded-lg px-4 py-3 text-sm" placeholder="exemple@domaine.com"></div>
-    <div><label class="text-sm font-semibold">Téléphone </label><input class="w-full mt-1 border border-gray-300 rounded-lg px-4 py-3 text-sm" placeholder="+257 79 123 456"></div>
-    <div><label class="text-sm font-semibold">Ville d'activité </label><select class="w-full mt-1 border border-gray-300 rounded-lg px-4 py-3 text-sm"><option>-- Sélectionner une ville --</option><option>Bujumbura</option><option>Bukavu</option><option>Goma</option></select></div>
-    <div><label class="text-sm font-semibold">Adresse professionnelle </label><input class="w-full mt-1 border border-gray-300 rounded-lg px-4 py-3 text-sm" placeholder="Votre adresse"></div>
-    
-    <div class="grid grid-cols-2 gap-4">
-      <div><label class="text-sm font-semibold">Mot de passe </label><input type="password" class="w-full mt-1 border border-gray-300 rounded-lg px-4 py-3 text-sm" placeholder="Au moins 8 caractères"></div>
-      <div><label class="text-sm font-semibold">Confirmer </label><input type="password" class="w-full mt-1 border border-gray-300 rounded-lg px-4 py-3 text-sm" placeholder="Répétez le mot de passe"></div>
-    </div>
-
-    <div><label class="text-sm font-semibold">Pièce d'identité </label><input type="file" class="w-full mt-1 border border-dashed border-gray-300 rounded-lg px-4 py-3 text-sm"></div>
-
-    <label class="flex gap-2 text-xs mt-2"><input type="checkbox"> J'accepte les <span class="text-blue-600">conditions d'utilisation</span> de RENT HOUSE.</label>
-
-    <button class="w-full bg-blue-600 hover:bg-blue-700 text-white font-bold py-3.5 rounded-xl mt-2"> S'inscrire</button>
-    <p class="text-center text-xs">Déjà inscrit ? <a class="text-blue-600 font-semibold">Se connecter</a></p>
-  </div>
-</div>
+</main>
 
 </body>
 </html>

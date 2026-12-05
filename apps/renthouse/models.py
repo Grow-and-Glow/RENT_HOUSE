@@ -1,6 +1,7 @@
 from django.db import models
 from django.utils.translation import gettext_lazy as _
 from django.utils import timezone
+from apps.users.models import User
 
 
 class Sexe(models.TextChoices):
@@ -59,31 +60,15 @@ class Commissioner(models.Model):
     def __str__(self):
         return f"{self.lastname_com} {self.firstname_com}"
 
-class UserCom(models.Model):
 
-    """le modele user commissionnaire qui gere les donnees du commissionnaire qui se s'inscrit dans l'application"""
 
-    lastname_user_com = models.CharField (max_length=100, verbose_name=_("nom commissionaire inscrit"))
-    firstname_user_com = models.CharField(max_length=100, verbose_name=_("prenom commissionnaire inscrit"))
-    register_user_com = models.CharField(max_length=100, unique=True, verbose_name=_("matricule commissionnaire inscrit"))
-    sex_user_com = models.CharField(max_length=1, choices=Sexe.choices, verbose_name=_("sexe commissionnaire inscrit"))
-    email_user_com = models.EmailField(unique=True, verbose_name=_("email commissionnaire inscrit"))
-    number_user_com = models.CharField(max_length=20, verbose_name=_("numero du commissionnaire inscrit"))
-    password_user_com = models.CharField(max_length=50, verbose_name=_("mot de passe du commaissionnaire inscrit"))
 
-    class Meta:
-        db_table = "user_com"
-        verbose_name = _("Utilisateur")
-        verbose_name_plural = _("Utilisateurs")
-        ordering=["lastname_user_com","firstname_user_com"]
-
-    def __str__(self):
-        return f"{self.lastname_user_com} - {self.firstname_user_com}"
 
 
 class House(models.Model):
 
     """le modele maison qui gere les donnees de la maison publiee"""
+    
     title = models.CharField(max_length=150, default="Maison", verbose_name=_("titre"))
     house_type = models.CharField(max_length=20, choices=HouseType.choices, default=HouseType.MAISON)
     transaction_type = models.CharField(max_length=10, choices=TransactionType.choices, default=TransactionType.LOCATION)
@@ -101,7 +86,7 @@ class House(models.Model):
         Quarter, on_delete=models.PROTECT, related_name="maisons", verbose_name=_("quartier de la maion")
     )
     user_com_id= models.ForeignKey(
-        UserCom, on_delete=models.CASCADE, related_name="maisons", verbose_name=_("commissionnaire de la maison")
+        User, on_delete=models.CASCADE, related_name="maisons", verbose_name=_("commissionnaire de la maison")
     )
 
     @property
@@ -179,7 +164,7 @@ class Administration(models.Model):
 
     """le modele administration qui gere les donnees(statistiques) de l'application"""
 
-    user_com_id= models.ForeignKey(UserCom, on_delete=models.CASCADE, related_name="administration", verbose_name=_("commissionnaires inscrits"))
+    user_com_id= models.ForeignKey(User, on_delete=models.CASCADE, related_name="administration", verbose_name=_("commissionnaires inscrits"))
     data_id = models.ForeignKey(DataLocation, on_delete=models.CASCADE, related_name="administration", verbose_name=_("demande envoyer"))
 
     class Meta:

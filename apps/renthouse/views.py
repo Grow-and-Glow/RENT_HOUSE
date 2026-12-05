@@ -5,7 +5,10 @@ from .models import House, HouseStatus
 # ==================================maison=========================================
 def home(request):
     houses = House.objects.filter(status=HouseStatus.PUBLISHED).select_related("quarter")[:6]
-    return render(request, 'index.html', {'houses': houses})
+    return render(
+        request=request, 
+        template_name='index.html',
+        context= {'houses': houses})
 
 def supprimer_maison(request):
     return render(request=request, template_name='public/maison/supprimer_maison.html', context={})
@@ -16,9 +19,6 @@ def detail_maison(request):
 def annonce_maison(request):
     return render(request=request, template_name='public/maison/annonce_maison.html', context={})
 
-# ===============================authentification=====================================
-def inscription(request):
-    return render(request=request, template_name='public/authentification/inscription.html', context={})
 
 
 # Base app

@@ -2,4 +2,4 @@ from django.apps import AppConfig
 
 
 class RenthouseConfig(AppConfig):
-    name = 'renthouse'
+    name = 'apps.renthouse'

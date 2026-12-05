@@ -37,8 +37,10 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'renthouse',
+    'apps.renthouse',
+    'apps.users',
 ]
+
 
 MIDDLEWARE = [
     'django.middleware.security.SecurityMiddleware',
@@ -132,3 +134,10 @@ MAILERS = {
 
 MEDIA_URL = "/media/"
 MEDIA_ROOT = BASE_DIR / "media"
+
+
+AUTH_USER_MODEL = 'users.User'
+
+LOGIN_URL = ""
+LOGIN_REDIRECT_URL = ""
+LOGOUT_REDIRECT_URL = ""

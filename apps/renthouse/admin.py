@@ -14,9 +14,9 @@ class AdministrationAdmin(admin.ModelAdmin):
 class Commissioner(admin.ModelAdmin):
     ...
 
-@admin.register(models.UserCom)
-class UserComAdmin(admin.ModelAdmin):
-    ...
+# @admin.register(models.UserCom)
+# class UserComAdmin(admin.ModelAdmin):
+#     ...
 
 @admin.register(models.House)
 class HouseAdmin(admin.ModelAdmin):
